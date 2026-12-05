@@ -30,12 +30,12 @@ while True:
         else:
             accounts = {}
         username_overlap = False
-        for username in accounts["username"]:
-            if info_list[0] == username:
+        for user in accounts:
+            if info_list[0] == user["username"]:
                 socket.send_string("Username already in use")
                 username_overlap = True
         if not username_overlap:
-            write_json(accounts, {
+            write_json(ACCOUNTS, {
                 "username": info_list[0],
                 "password": info_list[1]
             })
