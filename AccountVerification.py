@@ -30,15 +30,19 @@ while True:
         else:
             accounts = {}
         username_overlap = False
+        new_id = len(accounts) + 1
+        print(new_id)
         for user in accounts:
-            if info_list[0] == user["username"]:
+            print(user)
+            if info_list[0] == accounts[user]["username"]:
                 socket.send_string("Username already in use")
                 username_overlap = True
         if not username_overlap:
-            write_json(ACCOUNTS, {
-                "username": info_list[0],
-                "password": info_list[1]
-            })
+            accounts[new_id] = {
+                    "username": info_list[0],
+                    "password": info_list[1]
+            }
+            write_json(ACCOUNTS, accounts)
             socket.send_string("Account created")
     if message.startswith("login"):
         user_and_pw = message[9:]
@@ -49,8 +53,9 @@ while True:
             accounts = {}
         found_account = False
         for user in accounts:
-            if info_list[0] == user["username"]:
-                if info_list[1] == user["password"]:
+            if info_list[0] == accounts[user]["username"]:
+                print(info_list[1])
+                if info_list[1] == accounts[user]["password"]:
                     found_account = True
                     break
         if found_account:
