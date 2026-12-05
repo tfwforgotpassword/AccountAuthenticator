@@ -45,7 +45,7 @@ while True:
             write_json(ACCOUNTS, accounts)
             socket.send_string("Account created")
     if message.startswith("login"):
-        user_and_pw = message[9:]
+        user_and_pw = message[6:]
         info_list = user_and_pw.split(" ")
         if ACCOUNTS.exists():
             accounts = json.loads(ACCOUNTS.read_text(encoding="utf-8"))
